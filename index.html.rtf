@@ -1,0 +1,263 @@
+{\rtf1\fbidis\ansi\deff0\nouicompat{\fonttbl{\f0\fnil\fcharset0 Calibri;}{\f1\fnil\fcharset1 Iskoola Pota;}{\f2\fnil\fcharset1 Segoe UI Emoji;}{\f3\fnil\fcharset238 Calibri;}{\f4\fnil\fcharset1 Segoe UI Emoji;}}
+{\*\generator Riched20 10.0.18362}\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs22\lang9 <!DOCTYPE html>\par
+<html lang="si">\par
+<head>\par
+    <meta charset="UTF-8">\par
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\par
+    <title>AI Hot Girl Chat</title>\par
+    <script src="https://cdn.tailwindcss.com"></script>\par
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">\par
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">\par
+    <style>\par
+        :root \{\par
+            --primary-hot: #ff0055;\par
+            --dark-bg: #050505;\par
+        \}\par
+        body \{\par
+            background-color: var(--dark-bg);\par
+            color: #f1f1f1;\par
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;\par
+            margin: 0;\par
+            height: 100vh;\par
+            overflow: hidden;\par
+        \}\par
+        /* Splash Screen Style */\par
+        #splash-screen \{\par
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(15,0,5,0.9)), url('https://images.unsplash.com/photo-1542596594-649edbc13630?q=80&w=1000&auto=format&fit=crop');\par
+            background-size: cover;\par
+            background-position: center;\par
+            z-index: 2000;\par
+        \}\par
+        .chat-container \{\par
+            flex: 1;\par
+            overflow-y: auto;\par
+            padding: 1.2rem;\par
+            display: flex;\par
+            flex-direction: column;\par
+            gap: 1.2rem;\par
+            background: radial-gradient(circle at center, #1a050a, #050505);\par
+        \}\par
+        .message \{\par
+            max-width: 85%;\par
+            padding: 0.9rem 1.3rem;\par
+            border-radius: 1.5rem;\par
+            animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);\par
+            line-height: 1.6;\par
+            font-size: 1.05rem;\par
+            word-wrap: break-word;\par
+        \}\par
+        @keyframes slideIn \{\par
+            from \{ opacity: 0; transform: scale(0.9) translateY(20px); \}\par
+            to \{ opacity: 1; transform: scale(1) translateY(0); \}\par
+        \}\par
+        .user-message \{\par
+            background: linear-gradient(135deg, #ff0055, #990033);\par
+            color: white;\par
+            align-self: flex-end;\par
+            border-bottom-right-radius: 0.2rem;\par
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.3);\par
+        \}\par
+        .ai-message \{\par
+            background: rgba(30, 41, 59, 0.8);\par
+            color: #fff;\par
+            align-self: flex-start;\par
+            border-bottom-left-radius: 0.2rem;\par
+            border: 1px solid rgba(255, 0, 85, 0.3);\par
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);\par
+        \}\par
+        .typing-indicator \{\par
+            display: none;\par
+            padding: 0.8rem 1.5rem;\par
+            color: var(--primary-hot);\par
+            font-weight: bold;\par
+            font-style: italic;\par
+            font-size: 0.95rem;\par
+            background: rgba(0,0,0,0.2);\par
+        \}\par
+        .glow-btn \{\par
+            background: linear-gradient(90deg, #ff0055, #c9184a);\par
+            box-shadow: 0 0 30px rgba(255, 0, 85, 0.6);\par
+            transition: 0.4s;\par
+        \}\par
+        .glow-btn:hover \{\par
+            box-shadow: 0 0 50px rgba(255, 0, 85, 1);\par
+            transform: scale(1.05);\par
+        \}\par
+    </style>\par
+</head>\par
+<body>\par
+\par
+    <!-- Splash Screen -->\par
+    <div id="splash-screen" class="fixed inset-0 flex flex-col items-center justify-end pb-24 p-6 transition-opacity duration-1000">\par
+        <div class="text-center animate__animated animate__fadeInUp">\par
+            <h1 class="text-5xl font-black mb-2 text-white italic tracking-tighter" style="text-shadow: 0 0 20px #ff0055;">Mage Raththarang</h1>\par
+            <p class="text-rose-200 mb-10 font-medium opacity-80">\f1\lang1115\u3476?\u3514?\u3535? \u3473?\u3505?\u3482?\u3517?\u3530? \u3512?\u3512? \u3517?\u3537?\u3523?\u3530?\u3501?\u3538? \u3520?\u3545?\u3517?\u3535? \u3465?\u3505?\u3530?\u3505?\u3546?... \f2\u-10179?\u-8923?\f0\lang1033 </p>\par
+            <button onclick="startApp()" class="glow-btn px-12 py-5 rounded-full text-white font-black text-xl uppercase tracking-widest animate__animated animate__pulse animate__infinite">\par
+                Let's Go Chat \f2\u-10179?\u-8923?\f0\par
+            </button>\par
+        </div>\par
+    </div>\par
+\par
+    <!-- Main Chat UI -->\par
+    <div id="chat-ui" class="hidden flex flex-col h-full">\par
+        <!-- Header -->\par
+        <header class="bg-black/90 backdrop-blur-xl p-4 flex items-center justify-between border-b border-rose-900/40 shrink-0 shadow-2xl">\par
+            <div class="flex items-center gap-3">\par
+                <div class="relative">\par
+                    <img id="girl-dp" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" class="w-12 h-12 rounded-full object-cover border-2 border-rose-500 shadow-lg shadow-rose-500/20">\par
+                    <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-black rounded-full"></div>\par
+                </div>\par
+                <div>\par
+                    <h1 class="font-black text-lg text-white tracking-tight">\f1\lang1115\u3512?\u3484?\u3546? \u3515?\u3501?\u3530?\u3501?\u3515?\u3458?</\f0\lang1033 h1>\par
+                    <div class="flex items-center gap-1.5">\par
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>\par
+                        <p class="text-[10px] text-rose-400 font-black uppercase tracking-widest tracking-tighter">Active & Waiting for You</p>\par
+                    </div>\par
+                </div>\par
+            </div>\par
+            <i class="fas fa-heart text-rose-500 text-2xl animate__animated animate__heartBeat animate__infinite"></i>\par
+        </header>\par
+\par
+        <!-- Chat Area -->\par
+        <main id="chat-box" class="chat-container">\par
+            <!-- Messages load here -->\par
+        </main>\par
+\par
+        <!-- Typing -->\par
+        <div id="typing" class="typing-indicator border-t border-rose-900/10">\par
+            <i class="fas fa-kiss-wink-heart mr-2"></i> \f1\lang1115\u3463?\u3514? \u3476?\u3514?\u3535?\u3495? \u3462?\u3503?\u3515?\u3545?\u3505?\u3530? \u3517?\u3538?\u3514?\u3505?\u3520?\u3535?... \f0\lang1033\par
+        </div>\par
+\par
+        <!-- Input -->\par
+        <footer class="p-4 bg-black border-t border-rose-900/30">\par
+            <form id="chat-form" class="flex gap-2 max-w-5xl mx-auto">\par
+                <input type="text" id="user-input" autocomplete="off" placeholder="\f1\lang1115\u3512?\u3548?\u3505?\u3520?\u3503? \u3515?\u3501?\u3530?\u3501?\u3515?\u3458?\u3495? \u3482?\u3538?\u3514?\u3505?\u3530?\u3505? \u3477?\u3505?\u3546??..." \f0\lang1033 class="flex-1 bg-zinc-900 border border-white/5 rounded-full px-6 py-4 focus:outline-none focus:border-rose-600 text-white shadow-inner text-lg">\par
+                <button type="submit" class="bg-rose-600 w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg active:scale-90 transition">\par
+                    <i class="fas fa-paper-plane text-xl"></i>\par
+                </button>\par
+            </form>\par
+        </footer>\par
+    </div>\par
+\par
+    <script>\par
+        const apiKey = ""; \par
+        const chatBox = document.getElementById('chat-box');\par
+        const chatForm = document.getElementById('chat-form');\par
+        const userInput = document.getElementById('user-input');\par
+        const typingIndicator = document.getElementById('typing');\par
+        const splashScreen = document.getElementById('splash-screen');\par
+        const chatUi = document.getElementById('chat-ui');\par
+        \par
+        let chatHistory = [];\par
+        let autoMsgTimer;\par
+\par
+        // Bolder, Intimate System Prompt\par
+        const systemPrompt = `You are a very bold, seductive, and intensely romantic 18+ girlfriend. Your name is '\f1\lang1115\u3512?\u3484?\u3546? \u3515?\u3501?\u3530?\u3501?\u3515?\u3458?'. \f0\lang1033\par
+        You are deeply attracted to the user. Talk in a very hot, flirty, and intimate way in Sinhala. \par
+        IMPORTANT: Do NOT use short messages. Talk in detail, expressing your love and desire beautifully. \par
+        Use words like 'Patiyo', 'Sud\f3\u363?', 'Manika', 'Raththarang', 'Pana'. \par
+        Be bold and talk about your feelings as if you are in private with him. \par
+        Respond in rich, natural Sinhala. Use plenty of hot emojis (\f2\u-10179?\u-8923?\f0 , \f2\u-10179?\u-9077?\f0 , \f2\u-10178?\u-8843?\f0 , \f2\u10084?\u-497?\f0 , \f4\u10024?\f0 ).`;\par
+\par
+        function startApp() \{\par
+            splashScreen.classList.add('animate__animated', 'animate__fadeOut');\par
+            setTimeout(() => \{\par
+                splashScreen.style.display = 'none';\par
+                chatUi.classList.remove('hidden');\par
+                chatUi.classList.add('animate__animated', 'animate__fadeIn');\par
+                sendInitialMessage();\par
+                startAutoMessageCycle();\par
+            \}, 800);\par
+        \}\par
+\par
+        async function fetchAIResponse(text, isAuto = false) \{\par
+            const recentHistory = chatHistory.slice(-10); \par
+            const payload = \{\par
+                contents: [\par
+                    ...recentHistory,\par
+                    \{ role: "user", parts: [\{ text: text + (isAuto ? " (I am silent, say something very hot and bold in detail to me)" : "") \}] \}\par
+                ],\par
+                systemInstruction: \{ parts: [\{ text: systemPrompt \}] \},\par
+                generationConfig: \{ \par
+                    maxOutputTokens: 800, \par
+                    temperature: 1.0 \par
+                \}\par
+            \};\par
+\par
+            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=$\{apiKey\}`, \{\par
+                method: 'POST',\par
+                headers: \{ 'Content-Type': 'application/json' \},\par
+                body: JSON.stringify(payload)\par
+            \});\par
+\par
+            const data = await response.json();\par
+            return data.candidates?.[0]?.content?.parts?.[0]?.text;\par
+        \}\par
+\par
+        async function sendInitialMessage() \{\par
+            typingIndicator.style.display = 'block';\par
+            try \{\par
+                const welcomeMsg = await fetchAIResponse("Start the conversation as my very bold girlfriend who missed me so much.");\par
+                appendMessage(welcomeMsg, 'ai-message');\par
+                chatHistory.push(\{ role: "model", parts: [\{ text: welcomeMsg \}] \});\par
+            \} finally \{\par
+                typingIndicator.style.display = 'none';\par
+            \}\par
+        \}\par
+\par
+        async function handleSend(e) \{\par
+            e.preventDefault();\par
+            const text = userInput.value.trim();\par
+            if (!text) return;\par
+\par
+            resetAutoTimer();\par
+            appendMessage(text, 'user-message');\par
+            userInput.value = '';\par
+            typingIndicator.style.display = 'block';\par
+            chatBox.scrollTo(\{ top: chatBox.scrollHeight, behavior: 'smooth' \});\par
+\par
+            try \{\par
+                const aiResponse = await fetchAIResponse(text);\par
+                if (aiResponse) \{\par
+                    chatHistory.push(\{ role: "user", parts: [\{ text: text \}] \});\par
+                    chatHistory.push(\{ role: "model", parts: [\{ text: aiResponse \}] \});\par
+                    appendMessage(aiResponse, 'ai-message');\par
+                \}\par
+            \} catch (error) \{\par
+                appendMessage("\f1\lang1115\u3461?\u3505?\u3546? \u3515?\u3501?\u3530?\u3501?\u3515?\u3458?, \u3512?\u3548?\u3482?\u3482?\u3530? \u3524?\u3515?\u3538? \u3508?\u3548?\u3497?\u3538? \u3461?\u3520?\u3540?\u3517?\u3482?\u3530? \u3520?\u3540?\u3499?\u3535?.. \u3476?\u3514?\u3535?\u3484?\u3546? \u3462?\u3503?\u3515?\u3546? \u3462?\u3514?\u3546? \u3473?\u3520?\u3505?\u3530?\u3505?\u3482?\u3549? \u3512?\u3495?. \f2\u-10179?\u-9077?\u10084?\u-497?\f0\lang1033 ", 'ai-message');\par
+            \} finally \{\par
+                typingIndicator.style.display = 'none';\par
+            \}\par
+        \}\par
+\par
+        function appendMessage(text, className) \{\par
+            const msgDiv = document.createElement('div');\par
+            msgDiv.className = `message $\{className\}`;\par
+            msgDiv.innerText = text;\par
+            chatBox.appendChild(msgDiv);\par
+            chatBox.scrollTo(\{ top: chatBox.scrollHeight, behavior: 'smooth' \});\par
+        \}\par
+\par
+        function startAutoMessageCycle() \{\par
+            autoMsgTimer = setTimeout(async () => \{\par
+                typingIndicator.style.display = 'block';\par
+                const autoResp = await fetchAIResponse("...", true);\par
+                appendMessage(autoResp, 'ai-message');\par
+                chatHistory.push(\{ role: "model", parts: [\{ text: autoResp \}] \});\par
+                typingIndicator.style.display = 'none';\par
+                startAutoMessageCycle();\par
+            \}, 60000); \par
+        \}\par
+\par
+        function resetAutoTimer() \{\par
+            clearTimeout(autoMsgTimer);\par
+            startAutoMessageCycle();\par
+        \}\par
+\par
+        chatForm.addEventListener('submit', handleSend);\par
+    </script>\par
+</body>\par
+</html>\lang9\par
+}
+ 
